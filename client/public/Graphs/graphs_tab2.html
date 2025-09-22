@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Sammard - Rocket Telemetry</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <link rel="stylesheet" href="/Graphs/graphs.css">
+</head>
+
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="header">
+            <img src="/assets/Team/team_label.png" id="Team_Label">
+            <img src="/assets/Team/FLAIR_LOGO.png" id="FLAIR_Logo">
+        </header>
+
+        <!-- Control Bar -->
+        <div class="control-bar">
+            <button class="control-btn">🔗 Host Connect</button>
+            <button class="control-btn">⭕ Flight file upload</button>
+            <button class="control-btn">⬇ Data Upload</button>
+            <button class="control-btn">📤 Flight data export</button>
+            <button class="control-btn">🚫 Host Disconnect</button>
+            <button class="close-btn">✕</button>
+        </div>
+
+        <div class="main-content">
+            <!-- Left Sidebar -->
+            <aside class="sidebar">
+                <div class="team-info">
+                    <div class="logo">
+                        <img src="/assets/Team/team_sammard_logo_resize2.png" id="Team_Logo">
+                    </div>
+                    <div class="team-id">TEAM ID: 145</div>
+                    <div class="mission-time">MISSION TIME:</div>
+                    <div class="packet-count">PACKET COUNT:</div>
+                    <div class="trigger">TRIGGER:</div>
+                </div>
+                <div class="breaker"></div>
+                <nav class="nav-menu">
+                    <a href="/" class="nav-btn active">🏠 HOME</a>
+                    <a href="/Graphs/Tab/1" class="nav-btn">📊 GRAPHS</a>
+                    <a href="#" class="nav-btn">📍 GPS</a>
+                    <a href="#" class="nav-btn">🚀 RKT MODEL</a>
+                    <a href="#" class="nav-btn">📋 TABLE DATA</a>
+                    <a href="#" class="nav-btn">⚙ SETTINGS</a>
+                </nav>
+            </aside>
+
+            <!-- Main Dashboard Content -->
+                <!-- Tab buttons at top -->
+                <div class="tab-buttons">
+                    <a href="/Graphs/Tab/1" class="tab-btn active">TAB-1</a>
+                    <a href="/Graphs/Tab/2" class="tab-btn">TAB-2<a>
+                    <a href="/Graphs/Tab/3" class="tab-btn">TAB-3</a>
+                    <a href="/Graphs/Tab/4" class="tab-btn">TAB-4</a>
+                </div>
+
+                <!-- Charts container -->
+                <div class="charts-container">
+                    <!-- Voltage Chart -->
+                    <div class="chart-container">
+                        <div class="chart-header" id="voltage_header-text">VOLTAGE: None Volts</div>
+                        <div class="chart-content">
+                            <canvas id="VoltageChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Velocity Chart -->
+                    <div class="chart-container">
+                        <div class="chart-header" id="velocity_header-text">VELOCITY: None m/h</div>
+                        <div class="chart-content">
+                            <canvas id="VelocityChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flight Data Panel on the right -->
+                <div class="flight-data-panel">
+                    <div class="panel-header">FLIGHT DATA</div>
+                    <div class="panel-content">
+                        <div class="panel">
+                            <div class="data-item" id="altitude_text">ALTITUDE: None Feet (AG)</div>
+                            <div class="data-item" id="speed_text">SPEED: None m/h</div>
+                            <div class="data-item" id="temp_text">TEMPERATURE: None°C</div>
+                        </div>
+                        <div class="panel">
+                            <div class="data-item" id="acc_x_text">ACC_X: None ft/s²</div>
+                            <div class="data-item" id="acc_y_text">ACC_Y: None ft/s²</div>
+                            <div class="data-item" id="acc_z_text">ACC_Z: None ft/s²</div>
+                        </div>
+                        <div class="panel">
+                            <div class="data-item" id="gyro_x_text">GYRO_X: None °/s</div>
+                            <div class="data-item" id="gyro_y_text">GYRO_Y: None °/s</div>
+                            <div class="data-item" id="gyro_z_text">GYRO_Z: None °/s</div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="/Graphs/graphs.js"></script> ✅
+
+</body>
+
+</html>

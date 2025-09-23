@@ -396,3 +396,16 @@ body {
     stroke: #ddd;
     stroke-width: 0.5;
 }
+.chart{
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+    left: 0px !important;
+}
+#map {
+    position: relative;
+    top: 1.5%;
+    left: 1.5%;
+    height: 97% !important;
+    width: 97% !important;
+}

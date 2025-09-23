@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Sammard - Rocket Telemetry</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="/GPS/gps.css">
+</head>
+
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="header">
+            <img src="/assets/Team/team_label.png" id="Team_Label">
+            <img src="/assets/Team/FLAIR_LOGO.png" id="FLAIR_Logo">
+        </header>
+
+        <!-- Control Bar -->
+        <div class="control-bar">
+            <button class="control-btn">🔗 Host Connect</button>
+            <button class="control-btn">⭕ Flight file upload</button>
+            <button class="control-btn">⬇ Data Upload</button>
+            <button class="control-btn">📤 Flight data export</button>
+            <button class="control-btn">🚫 Host Disconnect</button>
+            <button class="close-btn">✕</button>
+        </div>
+
+        <div class="main-content">
+            <!-- Left Sidebar -->
+            <aside class="sidebar">
+                <div class="team-info">
+                    <div class="logo">
+                        <img src="/assets/Team/team_sammard_logo_resize2.png" id="Team_Logo">
+                    </div>
+                    <div class="team-id">TEAM ID: 145</div>
+                    <div class="mission-time">MISSION TIME:</div>
+                    <div class="packet-count">PACKET COUNT:</div>
+                    <div class="trigger">TRIGGER:</div>
+                </div>
+                <div class="breaker"></div>
+                <nav class="nav-menu">
+                    <a href="/" class="nav-btn active">🏠 HOME</a>
+                    <a href="/Graphs/Tab/1" class="nav-btn">📊 GRAPHS</a>
+                    <a href="/GPS" class="nav-btn">📍 GPS</a>
+                    <a href="#" class="nav-btn">🚀 RKT MODEL</a>
+                    <a href="#" class="nav-btn">📋 TABLE DATA</a>
+                    <a href="#" class="nav-btn">⚙ SETTINGS</a>
+                </nav>
+            </aside>
+
+            <!-- Main Dashboard Content -->
+            <!-- ...existing code... -->
+            <main>
+                <div class="map-and-gps-row">
+                    <div class="MapContainer">
+                        <div id="map"></div>
+                    </div>
+                    <!-- GPS Data Panel (right side, flush right) -->
+                    <div class="gps-data-panel">
+                        <div style="font-size: 1.3em; font-weight: bold; margin-bottom: 10px;">GPS DATA</div>
+                            <div class="gps-panel-data">
+                                SATS NO.: <span id="sats_no">0</span></div>
+                            <div class="gps-panel-data">
+                                LATITUDE: <span id="latitude">None</span>°</div>
+                            <div class="gps-panel-data">
+                                LONGITUDE: <span id="longitude">None</span></div>
+                            <div class="gps-panel-data">
+                                ALTITUDE: <span id="altitude">None</span> feet</div>
+                            <div class="gps-panel-data">
+                                SPEED: <span id="speed">None</span> m/h</div>
+                            <div class="gps-panel-data">
+                            (L)GPS HEADING: <span id="gps_heading">None</span></div>
+                       
+                        <div class="gps-panel-data">
+                            (R)MAG HEADING: <span id="mag_heading">None</span></div>
+                    </div>
+                    <div class="compass_container">
+                        <img src="/assets/compass.png" id="compass_img">
+                    </div>
+                        
+                </div>
+        </div>
+        </main>
+        <!-- ...existing code... -->
+    </div>
+    </div>
+
+    <script src="/GPS/gps.js"></script> ✅
+
+</body>
+
+</html>

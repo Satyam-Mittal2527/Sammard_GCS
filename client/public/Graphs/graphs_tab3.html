@@ -44,7 +44,7 @@
                 <nav class="nav-menu">
                     <a href="/" class="nav-btn active">🏠 HOME</a>
                     <a href="/Graphs/Tab/1" class="nav-btn">📊 GRAPHS</a>
-                    <a href="#" class="nav-btn">📍 GPS</a>
+                    <a href="/GPS" class="nav-btn">📍 GPS</a>
                     <a href="#" class="nav-btn">🚀 RKT MODEL</a>
                     <a href="#" class="nav-btn">📋 TABLE DATA</a>
                     <a href="#" class="nav-btn">⚙ SETTINGS</a>
@@ -64,19 +64,19 @@
                 <div class="charts-container">
                     <!-- Voltage Chart -->
                     <div class="chart-container">
-                        <div class="chart-header" id="altitude_header-text">VELOCITY: NONE m/h</div>
-                        <div class="chart-header" id="altitude_header-text">GPS Speed: NONE m/h</div>
+                        <div class="chart-header" id="velocity_header-text">VELOCITY: NONE m/h</div>
+                        <div class="chart-header" id="GPSSpeed_header-text">GPS Speed: NONE m/h</div>
                         <div class="chart-content">
-                            <canvas id="VelocitySpeedChart"></canvas>
+                            <canvas id="VelocitySpeedChart" class="chart"></canvas>
                         </div>
                     </div>
 
                     <!-- Velocity Chart -->
                     <div class="chart-container">
-                        <div class="chart-header" id="pressure_header-text">ALTITUDE: NONE feet(ASL)</div>
-                        <div class="chart-header" id="pressure_header-text">GPS ALTITUDE: NONE m(ASL)</div>
+                        <div class="chart-header" id="al_header-text">ALTITUDE: NONE feet(ASL)</div>
+                        <div class="chart-header" id="GPSAltitude_header-text">GPS ALTITUDE: NONE m(ASL)</div>
                         <div class="chart-content">
-                            <canvas id="PressureChart"></canvas>
+                            <canvas id="AltitudeGPSAltitudeChart" class="chart"></canvas>
                         </div>
                     </div>
                 </div>

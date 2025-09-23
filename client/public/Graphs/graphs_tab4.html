@@ -44,7 +44,7 @@
                 <nav class="nav-menu">
                     <a href="/" class="nav-btn active">🏠 HOME</a>
                     <a href="/Graphs/Tab/1" class="nav-btn">📊 GRAPHS</a>
-                    <a href="#" class="nav-btn">📍 GPS</a>
+                    <a href="/GPS" class="nav-btn">📍 GPS</a>
                     <a href="#" class="nav-btn">🚀 RKT MODEL</a>
                     <a href="#" class="nav-btn">📋 TABLE DATA</a>
                     <a href="#" class="nav-btn">⚙ SETTINGS</a>
@@ -64,17 +64,19 @@
                 <div class="charts-container">
                     <!-- Voltage Chart -->
                     <div class="chart-container">
-                        <div class="chart-header" id="altitude_header-text">GYROSCOPE:</div>
+                        <div class="chart-header">GYROSCOPE:</div>
+                        <div class="chart-header" id="Gyro_header-text">X: None °/s, Y: None °/s, Z: None °/s</div>
                         <div class="chart-content">
-                            <canvas id="AltitdueChart"></canvas>
+                            <canvas id="GyroChart"></canvas>
                         </div>
                     </div>
 
                     <!-- Velocity Chart -->
                     <div class="chart-container">
-                        <div class="chart-header" id="pressure_header-text">ACEELERATION:</div>
+                        <div class="chart-header">ACCELERATION:</div>
+                        <div class="chart-header" id="Acc_header-text">X: None ft/s², Y: None ft/s², Z: None ft/s²</div>
                         <div class="chart-content">
-                            <canvas id="PressureChart"></canvas>
+                            <canvas id="AccChart"></canvas>
                         </div>
                     </div>
                 </div>

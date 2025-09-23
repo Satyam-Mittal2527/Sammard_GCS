@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Team Sammard - Rocket Telemetry</title>
     <link rel="stylesheet" href="Home/main.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 </head>
 <body>
     <div class="dashboard">
@@ -17,7 +21,7 @@
         <!-- Control Bar -->
         <div class="control-bar">
             <button class="control-btn">🔗 Host Connect</button>
-            <button class="control-btn">⭕ Flight file upload</button>
+            <button class="control-btn" onclick = uploadCSV()>⭕ Flight file upload</button>
             <button class="control-btn">⬇ Data Upload</button>
             <button class="control-btn">📤 Flight data export</button>
             <button class="control-btn">🚫 Host Disconnect</button>
@@ -39,8 +43,8 @@
                 <div class="breaker"></div>
                 <nav class="nav-menu">
                     <a href="/" class="nav-btn active">🏠 HOME</a>
-                    <a href="/Graphs/Tab/1" class="nav-btn">📊 GRAPHS</a>
-                    <a href="../Pages/GPS/gps.html" class="nav-btn">📍 GPS</a>
+                    <a href="/Graphs/Tab/1" class="nav-btn" >📊 GRAPHS</a>
+                    <a href="/GPS" class="nav-btn">📍 GPS</a>
                     <a href="../Pages/RTKModel/model.html" class="nav-btn">🚀 RKT MODEL</a>
                     <a href="../Pages/TableData/TableData.html" class="nav-btn">📋 TABLE DATA</a>
                     <a href="../Pages/settings/settings.html" class="nav-btn">⚙ SETTINGS</a>
@@ -54,63 +58,20 @@
                     <div class="left-charts">
                         <!-- Altitude Chart -->
                         <div class="chart-container">
-                            <div class="chart-header">ALTITUDE:</div>
+                            <div class="chart-header" id="Altitude_header">ALTITUDE:</div>
                             <div class="chart-content">
-                                <svg class="chart-svg" viewBox="0 0 300 150">
+                               
                                     <!-- Grid lines -->
-                                    <defs>
-                                        <pattern id="grid" width="30" height="15" patternUnits="userSpaceOnUse">
-                                            <path d="M 30 0 L 0 0 0 15" fill="none" stroke="#f0f0f0" stroke-width="0.5"/>
-                                        </pattern>
-                                    </defs>
-                                    <rect width="100%" height="100%" fill="url(#grid)" />
-                                    
-                                    <!-- Axes -->
-                                    <line x1="30" y1="10" x2="30" y2="130" class="axis-line"/>
-                                    <line x1="30" y1="130" x2="280" y2="130" class="axis-line"/>
-                                    
-                                    <!-- Y-axis labels -->
-                                    <text x="25" y="15" class="axis-text" text-anchor="end">1.0</text>
-                                    <text x="25" y="40" class="axis-text" text-anchor="end">0.8</text>
-                                    <text x="25" y="65" class="axis-text" text-anchor="end">0.6</text>
-                                    <text x="25" y="90" class="axis-text" text-anchor="end">0.4</text>
-                                    <text x="25" y="115" class="axis-text" text-anchor="end">0.2</text>
-                                    <text x="25" y="135" class="axis-text" text-anchor="end">0.0</text>
-                                    
-                                    <!-- X-axis labels -->
-                                    <text x="30" y="145" class="axis-text" text-anchor="middle">0.0</text>
-                                    <text x="80" y="145" class="axis-text" text-anchor="middle">0.2</text>
-                                    <text x="130" y="145" class="axis-text" text-anchor="middle">0.4</text>
-                                    <text x="180" y="145" class="axis-text" text-anchor="middle">0.6</text>
-                                    <text x="230" y="145" class="axis-text" text-anchor="middle">0.8</text>
-                                    <text x="280" y="145" class="axis-text" text-anchor="middle">1.0</text>
-                                </svg>
+                                    <canvas id="altitudeChart" class="chart"></canvas>
+                                
                             </div>
                         </div>
 
                         <!-- Pressure Chart -->
                         <div class="chart-container">
-                            <div class="chart-header">PRESSURE:</div>
+                            <div class="chart-header" id="Pressure_header">PRESSURE:</div>
                             <div class="chart-content">
-                                <svg class="chart-svg" viewBox="0 0 300 150">
-                                    <rect width="100%" height="100%" fill="url(#grid)" />
-                                    <line x1="30" y1="10" x2="30" y2="130" class="axis-line"/>
-                                    <line x1="30" y1="130" x2="280" y2="130" class="axis-line"/>
-                                    
-                                    <text x="25" y="15" class="axis-text" text-anchor="end">1.0</text>
-                                    <text x="25" y="40" class="axis-text" text-anchor="end">0.8</text>
-                                    <text x="25" y="65" class="axis-text" text-anchor="end">0.6</text>
-                                    <text x="25" y="90" class="axis-text" text-anchor="end">0.4</text>
-                                    <text x="25" y="115" class="axis-text" text-anchor="end">0.2</text>
-                                    <text x="25" y="135" class="axis-text" text-anchor="end">0.0</text>
-                                    
-                                    <text x="30" y="145" class="axis-text" text-anchor="middle">0.0</text>
-                                    <text x="80" y="145" class="axis-text" text-anchor="middle">0.2</text>
-                                    <text x="130" y="145" class="axis-text" text-anchor="middle">0.4</text>
-                                    <text x="180" y="145" class="axis-text" text-anchor="middle">0.6</text>
-                                    <text x="230" y="145" class="axis-text" text-anchor="middle">0.8</text>
-                                    <text x="280" y="145" class="axis-text" text-anchor="middle">1.0</text>
-                                </svg>
+                                <canvas id="PressureChart" class="chart"></canvas>
                             </div>
                         </div>
                     </div>
@@ -119,53 +80,20 @@
                     <div class="right-charts">
                         <!-- GPS Speed Chart -->
                         <div class="chart-container">
-                            <div class="chart-header">GPS SPEED:</div>
+                            <div class="chart-header" id="GPSSpeed_header">GPS SPEED:</div>
                             <div class="chart-content">
-                                <svg class="chart-svg" viewBox="0 0 300 150">
-                                    <rect width="100%" height="100%" fill="url(#grid)" />
-                                    <line x1="30" y1="10" x2="30" y2="130" class="axis-line"/>
-                                    <line x1="30" y1="130" x2="280" y2="130" class="axis-line"/>
-                                    
-                                    <text x="25" y="15" class="axis-text" text-anchor="end">1.0</text>
-                                    <text x="25" y="40" class="axis-text" text-anchor="end">0.8</text>
-                                    <text x="25" y="65" class="axis-text" text-anchor="end">0.6</text>
-                                    <text x="25" y="90" class="axis-text" text-anchor="end">0.4</text>
-                                    <text x="25" y="115" class="axis-text" text-anchor="end">0.2</text>
-                                    <text x="25" y="135" class="axis-text" text-anchor="end">0.0</text>
-                                    
-                                    <text x="30" y="145" class="axis-text" text-anchor="middle">0.0</text>
-                                    <text x="80" y="145" class="axis-text" text-anchor="middle">0.2</text>
-                                    <text x="130" y="145" class="axis-text" text-anchor="middle">0.4</text>
-                                    <text x="180" y="145" class="axis-text" text-anchor="middle">0.6</text>
-                                    <text x="230" y="145" class="axis-text" text-anchor="middle">0.8</text>
-                                    <text x="280" y="145" class="axis-text" text-anchor="middle">1.0</text>
-                                </svg>
+                                <canvas id="GPSSpeedChart" class="chart"></canvas>
+                                <!-- <svg class="chart-svg" viewBox="0 0 300 150">
+                                
+                                </svg> -->
                             </div>
                         </div>
 
                         <!-- Voltage Chart -->
                         <div class="chart-container">
-                            <div class="chart-header">VOLTAGE:</div>
+                            <div class="chart-header" id="Voltage_header">VOLTAGE:</div>
                             <div class="chart-content">
-                                <svg class="chart-svg" viewBox="0 0 300 150">
-                                    <rect width="100%" height="100%" fill="url(#grid)" />
-                                    <line x1="30" y1="10" x2="30" y2="130" class="axis-line"/>
-                                    <line x1="30" y1="130" x2="280" y2="130" class="axis-line"/>
-                                    
-                                    <text x="25" y="15" class="axis-text" text-anchor="end">1.0</text>
-                                    <text x="25" y="40" class="axis-text" text-anchor="end">0.8</text>
-                                    <text x="25" y="65" class="axis-text" text-anchor="end">0.6</text>
-                                    <text x="25" y="90" class="axis-text" text-anchor="end">0.4</text>
-                                    <text x="25" y="115" class="axis-text" text-anchor="end">0.2</text>
-                                    <text x="25" y="135" class="axis-text" text-anchor="end">0.0</text>
-                                    
-                                    <text x="30" y="145" class="axis-text" text-anchor="middle">0.0</text>
-                                    <text x="80" y="145" class="axis-text" text-anchor="middle">0.2</text>
-                                    <text x="130" y="145" class="axis-text" text-anchor="middle">0.4</text>
-                                    <text x="180" y="145" class="axis-text" text-anchor="middle">0.6</text>
-                                    <text x="230" y="145" class="axis-text" text-anchor="middle">0.8</text>
-                                    <text x="280" y="145" class="axis-text" text-anchor="middle">1.0</text>
-                                </svg>
+                                <canvas id="VoltageChart" class="chart"></canvas>
                             </div>
                         </div>
                     </div>
@@ -177,30 +105,30 @@
                             <div class="info-panel">
                                 <div class="panel-header">ACCELEROMETER</div>
                                 <div class="panel-content">
-                                    <div>X:</div>
-                                    <div>Y:</div>
-                                    <div>Z:</div>
+                                    <div class="ACC_X">X: None ft/s²</div>
+                                    <div class="ACC_Y">Y: None ft/s²</div>
+                                    <div class="ACC_Z">Z: None ft/s²</div>
                                 </div>
                             </div>
                             <div class="info-panel">
                                 <div class="panel-header">GYROSCOPE</div>
                                 <div class="panel-content">
-                                    <div>X:</div>
-                                    <div>Y:</div>
-                                    <div>Z:</div>
+                                    <div class="GYRO_X">X: None °/s</div>
+                                    <div class="GYRO_Y">Y: None °/s</div>
+                                    <div class="GYRO_Z">Z: None °/s</div>
                                 </div>
                             </div>
                             <div class="info-panel">
-                                <div class="panel-header">EULER'S ANGLE</div>
+                                <div class="panel-header" style="text-align: left; font-size: 12px;">EULER'S ANGLE</div>
                                 <div class="panel-content">
-                                    <div>Pitch:</div>
-                                    <div>Yaw:</div>
-                                    <div>Roll:</div>
+                                    <div class="EULER_Pitch">Pitch:None °</div>
+                                    <div class="EULER_Yaw">Yaw:None °</div>
+                                    <div class="EULER_Roll">Roll:None °</div>
                                 </div>
                             </div>
                             <div class="info-panel rssi-panel">
-                                <div class="panel-header">RSSI</div>
-                                <div class="panel-content">n/a</div>
+                                <div class="panel-header" id="RSSI_header">RSSI</div>
+                                <div class="panel-content" id="RSSI_value">n/a</div>
                             </div>
                         </div>
 
@@ -221,28 +149,30 @@
                         </div> -->
 
                         <!-- Large central panel -->
-                        <div class="large-panel"></div>
+                        <div class="large-panel">
+                             <div id="map"></div>
+                        </div>
 
                         <!-- Bottom Row: GPS COORDINATES and TEMPERATURE -->
                         <div class="bottom-info-row">
                             <div class="info-panel">
                                 <div class="panel-header">GPS COORDINATES</div>
                                 <div class="panel-content">
-                                    <div>Lat:</div>
-                                    <div>Lon:</div>
+                                    <div class="Gps_lat">Lat: None °</div>
+                                    <div class="Gps_lon">Lon: None °</div>
                                 </div>
                             </div>
                             <div class="info-panel">
                                 <div class="panel-header">TEMPERATURE (C)</div>
-                                <div class="panel-content large-text">n/a</div>
+                                <div class="panel-content large-text" id="temp_text">n/a</div>
                             </div>
                             <div class="info-panel">
-                                <div class="panel-header">COURSE (GPS)</div>
-                                <div class="panel-content large-text">n/a</div>
+                                <div class="panel-header" style="height: 45px;">COURSE (GPS)</div>
+                                <div class="panel-content large-text" id="course_text">n/a</div>
                             </div>
                             <div class="info-panel">
-                                <div class="panel-header">SATS</div>
-                                <div class="panel-content large-text">n/a</div>
+                                <div class="panel-header" style="height: 45px;">SATS</div>
+                                <div class="panel-content large-text" id="sats_text">n/a</div>
                             </div>
                         </div>
 
@@ -263,5 +193,5 @@
         </div>
     </div>
 </body>
-<script src="./main.js"></script>
+<script src="Home/main.js"></script>
 </html>

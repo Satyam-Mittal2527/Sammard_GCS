@@ -59,7 +59,9 @@ app.get(`/Graphs/Tab/:id`, (req, res) => {
         res.sendFile(path.join(__dirname, '../client/public/Graphs/graphs_tab4.html'));
     }
 });
-
+app.get(`/GPS`, (req, res) => {
+  res.sendFile(path.join(__dirname, "../client/public/GPS/gps.html"));
+});
 
 
 app.post("/upload", upload.single("file"), (req, res) => {

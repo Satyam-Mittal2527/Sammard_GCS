@@ -245,8 +245,10 @@ body {
     gap: 5px;
     margin-bottom: 10px;
     position:absolute;
-    left: 500px;
-    top: 100px;
+    left: 360px;
+    top: 145px;
+    background-color: black;
+    padding: 6px 6px 6px 6px;
 }
 
 .tab-btn {
@@ -270,12 +272,14 @@ body {
     background-color: black;
     /* grid-column: 1 / 2; */
     position: absolute;
-    top: 400px;
-    left: 500px;
+    top: 200px;
+    left: 170px;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 15px;
-    height: 200px;
+    height: 280px;
+    width: 740px;
+    padding: 6px 6px 6px 6px;
 }
 
 .chart-container {
@@ -285,6 +289,8 @@ body {
     padding: 0;
     display: flex;
     flex-direction: column;
+    width: 99%;
+
 }
 
 .chart-header {
@@ -303,7 +309,8 @@ body {
     background: white;
     border-radius: 0 0 7px 7px;
     position: relative;
-    height: 350px;
+    height: 100%;
+    width: 100%;
 }
 
 /* Flight data panel on the right */
@@ -317,6 +324,9 @@ body {
     flex-direction: column;
     width: 290px;
     height: 400px;
+    position: relative;
+    left: 75%;
+    top: 10%;
 }
 
 .panel-header {
@@ -352,4 +362,10 @@ body {
     color: #1c2b38;
     font-size: 14px;
     text-align: center;
+}
+.chart{
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+    left: 0px !important;
 }

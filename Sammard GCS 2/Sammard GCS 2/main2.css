@@ -1,0 +1,377 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Arial", sans-serif;
+  background: #1c2b38;
+  min-height: 100vh;
+  color: white;
+  overflow: hidden;
+}
+
+.dashboard {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  background: #1c2b38;
+  padding: 8px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50px;
+  position: relative;
+}
+
+.header h1 {
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  color: white;
+}
+
+#Team_Label {
+  position: absolute;
+  left: 300px;
+}
+
+#FLAIR_Logo {
+  position: absolute;
+  right: 10px;
+}
+
+.flair {
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: white;
+}
+
+.control-bar {
+  background-color: #7ca6c0;
+  position: relative;
+  left: 160px;
+  top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 3%;
+  height: 50px;
+  width: 91%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 15px 50px;
+  justify-content: center;
+  margin-bottom: 1.5%;
+}
+
+.control-btn {
+  background: #1c2b38;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  height: 40px;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 15px;
+  cursor: pointer;
+  font-size: 11px;
+  white-space: nowrap;
+  transition: all 0.2s;
+  font-size: medium;
+  width: 20%;
+}
+
+.control-btn:hover {
+  background: white;
+  color: #1c2b38;
+}
+
+.close-btn {
+  background: #e74c3c;
+  border: none;
+  color: white;
+  width: 50px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  padding: 8px;
+  gap: 8px;
+  height: calc(100vh - 115px);
+}
+
+.sidebar {
+  width: 150px;
+  height: 95%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: absolute;
+  top: 20px;
+  background-color: #7ca6c0;
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+  border: 2px solid black;
+  left: 0px;
+}
+
+.team-info {
+  color: #1a1a1a;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+}
+
+.logo {
+  width: 80px;
+  height: 100px;
+  border-radius: 50%;
+  margin: 0 auto 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  position: relative;
+  top: 0px;
+}
+
+#Team_Logo {
+  width: 100%;
+  height: 100%;
+}
+
+.team-id,
+.trigger {
+  font-size: 16px;
+  width: 120px;
+  height: 30px;
+  font-weight: bold;
+  margin: 4px 0;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 15px;
+  border: 1.5px solid black;
+  text-align: center;
+  font-weight: bold;
+  padding-top: 6px;
+}
+
+.mission-time,
+.packet-count {
+  font-size: 16px;
+  width: 120px;
+  height: 50px;
+  font-weight: bold;
+  margin: 4px 0;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 15px;
+  border: 1.5px solid black;
+  text-align: center;
+  font-weight: bold;
+  padding-top: 6px;
+}
+
+.breaker {
+  width: 100%;
+  height: 2px;
+  background-color: black;
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.nav-btn {
+  background: #7ca6c0;
+  color: #1c2b38;
+  padding: 10px 8px;
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  text-align: left;
+  transition: all 0.2s;
+  font-weight: bold;
+  border: none;
+  text-decoration: none;
+}
+
+.nav-btn:hover {
+  background-color: white;
+  border: 2px solid black;
+  border-right: none;
+}
+
+.nav-btn.active {
+  background-color: white;
+  border: 2px solid black;
+  border-right: none;
+}
+
+.dashboard-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.main-grid {
+  background-color: #1a252f;
+  border: 1px solid #5a6268;
+  border-radius: 8px;
+  left: 150px;
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr 1fr;
+  gap: 8px;
+  height: 100%;
+  padding: 8px;
+  margin-right: 10%;
+}
+
+.panel {
+  /* background: #2c3e50; */
+  border: 1px solid #5a6268;
+  border-radius: 8px;
+  padding: 15px;
+  color: white;
+  max-height: 10rem;
+  align-items: center;
+  /* justify-content: center; */
+  text-align: center;
+}
+
+.panel h3 {
+  font-size: 16px;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  /* justify-content: center; */
+  /* text-align: center; */
+  /* align-items: center; */
+  margin-left: 20%;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.radio-option input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #3498db;
+}
+
+.bottom-section {
+  grid-column: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.file-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.file-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #34495e;
+  border-radius: 4px;
+  width: 80%;
+  background: #34495e;
+  color: white;
+}
+
+.browse-btn {
+  padding: 8px 16px;
+  background: #6c757d;
+  border: none;
+  border-radius: 4px;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.browse-btn:hover {
+  background: #5a6268;
+}
+
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.apply-btn {
+  background: #28a745;
+  border: none;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+.apply-btn:hover {
+  background: #218838;
+}
+
+.download-btn {
+  background: #6c757d;
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.download-btn:hover {
+  background: #5a6268;
+}
+
+.comm-link {
+  background: #1a252f;
+  border: 1px solid #34495e;
+  border-radius: 8px;
+  padding: 15px;
+  text-align: center;
+}
+
+.comm-link h4 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.comm-status {
+  font-size: 14px;
+  color: #6c757d;
+}

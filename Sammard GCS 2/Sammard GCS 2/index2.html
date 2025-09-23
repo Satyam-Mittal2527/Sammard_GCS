@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Team Sammard - Rocket Telemetry</title>
+    <link rel="stylesheet" href="./main2.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <!-- Header -->
+      <header class="header">
+        <h1>TEAM SAMMARD</h1>
+        <div class="flair" style="position: absolute; right: 20px">FLAIR</div>
+      </header>
+
+      <!-- Control Bar -->
+      <div class="control-bar">
+        <button class="control-btn">🔗 Host Connect</button>
+        <button class="control-btn">⭕ Flight file upload</button>
+        <button class="control-btn">⬇ Data Upload</button>
+        <button class="control-btn">📤 Flight data export</button>
+        <button class="control-btn">🚫 Host Disconnect</button>
+        <button class="close-btn">✕</button>
+      </div>
+
+      <div class="main-content">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+          <div class="team-info">
+            <div class="logo">
+              <div
+                style="
+                  background: #1c2b38;
+                  width: 100%;
+                  height: 100%;
+                  border-radius: 50%;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  color: white;
+                  font-size: 12px;
+                "
+              >
+                LOGO
+              </div>
+            </div>
+            <div class="team-id">TEAM ID: 145</div>
+            <div class="mission-time">MISSION TIME:<br />7:17:30</div>
+            <div class="packet-count">PACKET COUNT:<br />7.17.30</div>
+            <div class="trigger">TRIGGER:<br />-111</div>
+          </div>
+          <div class="breaker"></div>
+          <nav class="nav-menu">
+            <a href="#" class="nav-btn active">🏠 HOME</a>
+            <a href="#" class="nav-btn">📊 GRAPHS</a>
+            <a href="#" class="nav-btn">📍 GPS</a>
+            <a href="#" class="nav-btn">🚀 RKT MODEL</a>
+            <a href="#" class="nav-btn">📋 TABLE DATA</a>
+            <a href="#" class="nav-btn">⚙ SETTINGS</a>
+          </nav>
+        </aside>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard-content">
+          <div class="main-grid">
+            <!-- Velocity Units -->
+            <div class="panel">
+              <h3>Velocity Units</h3>
+              <div class="radio-group">
+                <label class="radio-option">
+                  <input type="radio" name="velocity" value="mph" checked />
+                  <span>Miles per hour (m/h)</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="velocity" value="kmh" />
+                  <span>Kilometers per hour (km/h)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Gyrometer Units -->
+            <div class="panel">
+              <h3>Gyrometer Units</h3>
+              <div class="radio-group">
+                <label class="radio-option">
+                  <input type="radio" name="gyrometer" value="dps" checked />
+                  <span>Degrees per second (°/s)</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="gyrometer" value="rads" />
+                  <span>Radian per second (rad/s)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- GPS Speed Units -->
+            <div class="panel">
+              <h3>GPS Speed Units</h3>
+              <div class="radio-group">
+                <label class="radio-option">
+                  <input type="radio" name="gps-speed" value="mph" checked />
+                  <span>Miles per hour (m/h)</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="gps-speed" value="kmh" />
+                  <span>Kilometers per hour (km/h)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Temperature Units -->
+            <div class="panel">
+              <h3>Temperature Units</h3>
+              <div class="radio-group">
+                <label class="radio-option">
+                  <input
+                    type="radio"
+                    name="temperature"
+                    value="celsius"
+                    checked
+                  />
+                  <span>°C</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="temperature" value="fahrenheit" />
+                  <span>°F</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Euler's Angle Units -->
+            <div class="panel">
+              <h3>Euler's Angle Units</h3>
+              <div class="radio-group">
+                <label class="radio-option">
+                  <input type="radio" name="euler" value="degrees" checked />
+                  <span>Degrees (°)</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="euler" value="radian" />
+                  <span>Radian (Rad)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Accelerometer Units -->
+            <div class="panel">
+              <h3>Accelerometer Units</h3>
+              <div class="radio-group">
+                <label class="radio-option">
+                  <input
+                    type="radio"
+                    name="accelerometer"
+                    value="fps2"
+                    checked
+                  />
+                  <span>Feet per second squared (ft/s²)</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="accelerometer" value="mps2" />
+                  <span>Meters per second squared (m/s²)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Altitude Units -->
+            <div class="panel">
+              <h3>Altitude Units</h3>
+              <div class="radio-group">
+                <label class="radio-option">
+                  <input type="radio" name="altitude" value="feet" checked />
+                  <span>Feet (AGL)</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="altitude" value="meters" />
+                  <span>Meters (AGL)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- GPS Altitude Units -->
+            <div class="panel">
+              <h3>GPS Altitude Units</h3>
+              <div class="radio-group">
+                <label class="radio-option">
+                  <input
+                    type="radio"
+                    name="gps-altitude"
+                    value="feet"
+                    checked
+                  />
+                  <span>Feet (AGL)</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="gps-altitude" value="meters" />
+                  <span>Meters (AGL)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Right Panel with Apply Button -->
+            <div class="panel right-panel">
+              <div style="text-align: center">
+                <input
+                  type="checkbox"
+                  id="apply-all"
+                  style="display: inline-block"
+                />
+                <label for="apply-all" style="display: inline-block"
+                  >APPLY ALL CHANGES</label
+                >
+              </div>
+              <button class="download-btn">DOWNLOAD FILE</button>
+            </div>
+
+            <!-- Bottom Section - File Folder -->
+            <div class="panel bottom-section">
+              <h3>Default Data File Folder</h3>
+              <div class="file-section">
+                <input type="text" class="file-input" readonly />
+                <button class="browse-btn">Browse for  Folder</button>
+              </div>
+            </div>
+
+            <!-- Comm Link -->
+            <div class="panel comm-link">
+              <h4>Comm Link</h4>
+              <div class="comm-status">
+                <div>Active Comm Port</div>
+                <div class="drop_down">
+                  <form action="/action_page.php">
+                    <select id="ports" name="ports">
+                        <option value="">No available ports</option>
+                      <option value="volvo">Volvo</option>
+                      <option value="saab">Saab</option>
+                      <option value="fiat">Fiat</option>
+                      <option value="audi">Audi</option>
+                    </select>
+                    <input type="submit" />
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

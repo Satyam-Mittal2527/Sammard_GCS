@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Team Sammard - Rocket Telemetry</title>
+        <link rel="stylesheet" href="./main3.css" />
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="header">
+            <div id="Team_Label">TEAM SAMMARD</div>
+            <div id="FLAIR_Logo">FLAIR</div>
+        </header>
+
+        <!-- Control Bar -->
+        <div class="control-bar">
+            <button class="control-btn">🔗 Host Connect</button>
+            <button class="control-btn">⭕ Flight file upload</button>
+            <button class="control-btn">⬇ Data Upload</button>
+            <button class="control-btn">📤 Flight data export</button>
+            <button class="control-btn">🚫 Host Disconnect</button>
+            <button class="close-btn">✕</button>
+        </div>
+
+        <div class="main-content">
+            <!-- Left Sidebar -->
+            <aside class="sidebar">
+                <div class="team-info">
+                    <div class="logo">
+                        <div id="Team_Logo" style="font-size: 24px; color: #1c2b38;">🚀</div>
+                    </div>
+                    <div class="team-id">TEAM ID: 145</div>
+                    <div class="mission-time">
+                        <div>MISSION TIME:</div>
+                        <div>7:17:30</div>
+                    </div>
+                    <div class="packet-count">
+                        <div>PACKET COUNT:</div>
+                        <div>7.17.30</div>
+                    </div>
+                    <div class="trigger">TRIGGER: 111</div>
+                </div>
+                <div class="breaker"></div>
+                <nav class="nav-menu">
+                    <a href="#" class="nav-btn active">🏠 HOME</a>
+                    <a href="#" class="nav-btn">📊 GRAPHS</a>
+                    <a href="#" class="nav-btn">📍 GPS</a>
+                    <a href="#" class="nav-btn">🚀 RKT MODEL</a>
+                    <a href="#" class="nav-btn">📋 TABLE DATA</a>
+                    <a href="#" class="nav-btn">⚙ SETTINGS</a>
+                </nav>
+            </aside>
+
+            <!-- Main Dashboard -->
+            <main class="dashboard-content">
+                <div class="main-grid">
+                    <div class="rocket-visualization">
+                        <div class="rocket-tip"></div>
+                        <div class="rocket-body"></div>
+                        <div class="rocket-wing-left"></div>
+                        <div class="rocket-wing-right"></div>
+                    </div>
+                </div>
+                
+                <div class="flight-data-panel">
+                    <div class="flight-data-title">FLIGHT DATA</div>
+                    <div class="data-row"></div>
+                    <div class="data-row"></div>
+                    <div class="data-row"></div>
+                    <div class="data-row large"></div>
+                    <div class="data-row"></div>
+                    <div class="data-row"></div>
+                    <div class="data-row large"></div>
+                    <div class="data-row"></div>
+                    <div class="data-row"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>
